@@ -1,0 +1,73 @@
+Login
+countries(void)
+login(username, pwd, geetest) -> token1(t2)
+send sms code(token1, type=login)
+send email code(token1, type=login)
+verify auth code(token1, code) -> token2 (t3)
+
+Register
+register(email, geetest) -> send sms to phone
+register verify(code) -> token1 (t1)
+password create(token, deviceID, login=true) -> token2 (t3)
+
+GA
+get ga secret(token1(t3)) -> secret
+初始化 ga auth(token1(t3), code)
+
+Reset (not login) P/M
+password reset() -> send sms to phone
+password reset verify(code) -> token1
+password create/reset (token, login=false) -> void (use token1)
+
+Change Pwd(logined) G/P/M
+change account pwd
+
+Account permissions
+判断是否绑定手机号、邮箱 ("emailEnable": true, "phoneEnabled": false )
+
+Bind phone
+send sms code(token, type=bind)
+bind phone(token)
+
+Change phone
+send sms code(token, type=change)
+change phone(token)
+
+Bind email
+send email code(token, type=bind)
+bind email(token)
+
+Change email
+send email code(token, type=change)
+change email(token)
+
+------------------------------------------------------------------------------------------------------
+
+t2，就是一个零时token
+t3，才是一个可以访问业务接口的token
+
+注册的时候，创建密码后，返回t3 token
+
+GA不启用
+登录好
+发放t2类型的token1
+手机号验证码通过
+发放t3类型token2
+下面用token2访问所有接口
+
+GA无论开 还是 不开，用t2，只可以访问登录相关的3-5个接口
+
+添加极验初始化接口
+登陆ID，注册ID
+
+GA启用
+登录好
+发放t2类型的token1
+GA验证码通过
+发放t3类型token2
+下面用token2访问所有接口
+
+新设备，GA未开启，需要做一次M or P验证，t2
+老设备，GA未开启，不需要做任何验证，t3
+新设备，GA开启，需要做G or P验证，t2
+老设备，GA开启，不需要任何认证，t3
