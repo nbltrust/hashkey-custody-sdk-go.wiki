@@ -26,7 +26,7 @@ password reset verify(code) -> token1
 password create/reset (token, login=false) -> void (use token1)
 
 Change Pwd(logined) G/P/M
-change account password(token(t3), old pwd, new pwd, GA code) -> void
+change account password(token(t3), old pwd, new pwd, GA code)
 
 Account permissions
 判断是否绑定手机号、邮箱 ("emailEnable": true, "phoneEnabled": false )
