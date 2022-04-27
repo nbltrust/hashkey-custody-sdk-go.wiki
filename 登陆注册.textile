@@ -1,6 +1,7 @@
 Login
 countries(void)
-login(username, pwd, geetest) -> token1(t2)
+login(username, pwd, geetest) -> token1(t2) or token2(t3)
+下面三个接口在新设备上才需要调用
 send sms code(token1, type=login)
 send email code(token1, type=login)
 verify auth code(token1, code) -> token2 (t3)
