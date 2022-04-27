@@ -40,8 +40,9 @@ bind phone(token, phone-number, code)
 
 
 Change phone
-send sms code(token, type=change)
-change phone(token, phone-number, code, auth code)
+send sms code(token, type=change) -> 新手机 111_sms_code
+send sms code(token, type=change) -> 老手机 222_sms_code (没设置GA时)
+change phone(token, phone-number, 111_code, 222_sms_code or GA code)
 按照校验顺序：GA>手机>邮箱
 
 
@@ -51,6 +52,11 @@ bind mail(token, email, code)
 
 
 Change email
+send email code(token, type=change) -> 新邮箱 111_em_code
+send sms code(token, type=change) -> sms_code (没设置GA时)
+send email code(token, type=change) -> 老邮箱 222_em_code (没设置GA 与 手机时)
+change phone(token, phone-number, 111_em_code, sms_code or 222_em_code or GA code)
+
 send email code(token, type=change)
 change email(token, email, code, auth code)
 按照校验顺序：GA>手机>邮箱
