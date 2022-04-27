@@ -20,12 +20,12 @@ GA
 get ga secret(token1(t3)) -> secret
 初始化 ga auth(token1(t3), code)
 
-Reset (not login) P/M
+Reset (not login)
 password reset() -> send sms to phone
 password reset verify(code) -> token1
 password create/reset (token, login=false) -> void (use token1)
 
-Change Pwd(logined) G/P/M
+Change Pwd(logined)
 change account password(token(t3), old pwd, new pwd, GA code)
 
 Account permissions
