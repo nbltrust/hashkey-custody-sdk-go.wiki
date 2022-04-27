@@ -5,6 +5,11 @@ send sms code(token1, type=login)
 send email code(token1, type=login)
 verify auth code(token1, code) -> token2 (t3)
 
+新设备，GA未开启，需要做一次M or P验证，t2
+老设备，GA未开启，不需要做任何验证，t3
+新设备，GA开启，需要做G or P验证，t2
+老设备，GA开启，不需要任何认证，t3
+
 Register
 register(email, geetest) -> send sms to phone
 register verify(code) -> token1 (t1)
