@@ -12,20 +12,20 @@ GA -> Mail（无论是否开启GA，当没有开启Phone时，可以切换使用
 新设备，需要发送邮件/短信提醒
 
 Register
-register(email, geetest) -> send sms to phone
-register verify(code) -> token1 (t1)
-password create(token, deviceID, login=true) -> token2 (t3)
+register(email/phone, geetest) -> send code to phone or email
+register verify(email/phone, code) -> token1 (t1)
+password create(token, password, deviceID, login=true) -> token2 (t3)
 
-GA
-get ga secret(token1(t3)) -> secret
+初始化GA (login)
+get ga secret(token1(t3), refresh=true) -> secret
 初始化 ga auth(token1(t3), code)
 
 Reset (not login)
-password reset() -> send sms to phone
-password reset verify(code) -> token1
-password create/reset (token, login=false) -> void (use token1)
+password reset(email/phone, geetest) -> send code to phone or email
+password reset verify(email/phone, code) -> token1
+password create/reset (token, password, login=false) -> void
 
-Change Pwd(logined)
+Change Pwd (login)
 change account password(token(t3), old pwd, new pwd, auth code)
 按照校验顺序：GA>手机>邮箱
 
