@@ -26,7 +26,8 @@ password reset verify(code) -> token1
 password create/reset (token, login=false) -> void (use token1)
 
 Change Pwd(logined)
-change account password(token(t3), old pwd, new pwd, GA code)
+change account password(token(t3), old pwd, new pwd, auth code)
+按照校验顺序：GA>手机>邮箱
 
 Bind phone
 send sms code(token, type=bind)
@@ -35,7 +36,8 @@ bind phone(token, phone-number, code)
 
 Change phone
 send sms code(token, type=change)
-change phone(token, phone-number, code, GA-code)
+change phone(token, phone-number, code, auth code)
+按照校验顺序：GA>手机>邮箱
 
 Bind email
 send email code(token, type=bind)
@@ -43,9 +45,5 @@ bind mail(token, email, code)
 
 Change email
 send email code(token, type=change)
-change email(token, email, code, GA-code)
-
-------------------------------------------------------------------------------------------------------
-
-t1，t2，是一个零时token
-t3，是一个可以访问业务接口的token
+change email(token, email, code, auth code)
+按照校验顺序：GA>手机>邮箱
