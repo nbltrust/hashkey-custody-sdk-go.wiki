@@ -30,19 +30,20 @@ change account password(token(t3), old pwd, new pwd, GA code)
 
 Bind phone
 send sms code(token, type=bind)
-bind phone(token)
+bind phone(token, phone-number, code)
+
 
 Change phone
 send sms code(token, type=change)
-change phone(token)
+change phone(token, phone-number, code, GA-code)
 
 Bind email
 send email code(token, type=bind)
-bind email(token)
+bind mail(token, email, code)
 
 Change email
 send email code(token, type=change)
-change email(token)
+change email(token, email, code, GA-code)
 
 ------------------------------------------------------------------------------------------------------
 
