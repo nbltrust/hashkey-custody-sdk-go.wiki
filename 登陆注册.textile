@@ -28,9 +28,6 @@ password create/reset (token, login=false) -> void (use token1)
 Change Pwd(logined)
 change account password(token(t3), old pwd, new pwd, GA code)
 
-Account permissions
-判断是否绑定手机号、邮箱 ("emailEnable": true, "phoneEnabled": false )
-
 Bind phone
 send sms code(token, type=bind)
 bind phone(token)
