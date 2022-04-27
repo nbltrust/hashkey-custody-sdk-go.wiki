@@ -46,7 +46,7 @@ change email(token)
 t2，就是一个零时token
 t3，才是一个可以访问业务接口的token
 
-注册的时候，创建密码后，返回t3 token
+注册的时候（创建密码）、登陆的时候（verify auth code），返回t3 token
 
 GA不启用
 登录好
