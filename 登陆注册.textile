@@ -35,25 +35,27 @@ change account password(token(t3), old pwd, new pwd, auth code)
 
 
 Bind phone
-send sms code(token, type=bind)
-bind phone(token, phone-number, code)
+send sms code(token, type=bind_phone) -> sms_code
+send email code(token, type=bind_phone) -> email_code (没设置GA时）
+bind phone(token, phone-number, sms_code, email_code or GA code)
 
 
 Change phone
-send sms code(token, type=change) -> 新手机 111_sms_code
-send sms code(token, type=change) -> 老手机 222_sms_code (没设置GA时)
-change phone(token, phone-number, 111_code, 222_sms_code or GA code)
+send sms code(token, type=change_phone_new) -> 新手机 111_sms_code
+send sms code(token, type=change_phone_old) -> 老手机 222_sms_code (没设置GA时)
+change phone(token, phone-number, 111_sms_code, 222_sms_code or GA code)
 按照校验顺序：GA>手机>邮箱
 
 
 Bind email
-send email code(token, type=bind)
-bind mail(token, email, code)
+send email code(token, type=bind_email) -> email_code
+send sms code(token, type=bind_email) -> sms_code (没设置GA时)
+bind mail(token, email, email_code, sms_code or GA code)
 
 
 Change email
-send email code(token, type=change) -> 新邮箱 111_em_code
-send sms code(token, type=change) -> sms_code (没设置GA时)
-send email code(token, type=change) -> 老邮箱 222_em_code (没设置GA 与 手机时)
-change email(token, email, 111_em_code, sms_code or 222_em_code or GA code)
+send email code(token, type=change_mail_new) -> 新邮箱 new_email_code
+send sms code(token, type=change_email) -> sms_code (没设置GA时)
+send email code(token, type=change_mail_old) -> 老邮箱 old_email_code (没设置GA 与 手机时)
+change email(token, email, new_email_code, sms_code or old_email_code or GA code)
 按照校验顺序：GA>手机>邮箱
