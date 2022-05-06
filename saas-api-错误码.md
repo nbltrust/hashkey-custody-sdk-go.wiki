@@ -1,5 +1,5 @@
 ErrorCodeSuccess       = 0              // 成功  
-ErrorCodeTokenInvalid  = -1             // Token 不合法
+ErrorCodeTokenInvalid  = -1             // Token 不合法  
 ErrorCodeBadParams     = 10001          // 请求参数不合法（必填参数缺失）  
 ErrorCodeBadRequest    = 10002          // 请求参数解析失败（json解析失败）  
 ErrorCodeInternalError = 10003          // 服务器错误（数据库，缓存请求失败）  
