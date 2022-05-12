@@ -6,7 +6,7 @@
 
 每一个业务方，都需要提前知道自己的私钥、以及认证网关的公钥。测试环境中的公钥、私钥请联系我们团队。
 
-假设我们是bcts业务方，那么我手里的key是：pri_hashkey-bcts.pem（私钥）、pub_gateway.pem。
+假设我们是bcts业务方，那么我手里的key是：pri_hashkey-bcts.pem（私钥）、pub_gateway.pem（公钥）。
 
 使用base64命令，生成以上两个文件的base64数据。
 
