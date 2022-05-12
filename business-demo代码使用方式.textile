@@ -12,3 +12,5 @@
 
 base64 pri_hashkey-bcts.pem
 base64 pub_gateway.pem
+
+将以上base64数据，更新到代码的："这里":https://github.com/nbltrust/hashkey-custody-sdk-go/blob/11ba08a85ac923ea7bf7d2e22d79612f622de4d6/cmd/business/main.go#L73
