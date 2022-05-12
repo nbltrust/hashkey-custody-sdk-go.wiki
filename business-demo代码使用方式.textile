@@ -17,3 +17,21 @@ base64 pub_gateway.pem
 
 "这里":https://github.com/nbltrust/hashkey-custody-sdk-go/blob/11ba08a85ac923ea7bf7d2e22d79612f622de4d6/cmd/business/main.go#L73
 
+然后，在你方的服务器上部署以上服务，并将IP:Port告知我方。随后我们会将该服务添加到认证授权组件。
+
+测试方式：
+
+curl -X POST https://develop-saas.nbltrust.com/hashkey-hub/pong \
+-H 'Content-Type: application/json' \
+-d '{"email": "test.007", "password": "Test1234"}'
+
+预期的返回：
+{"kkk":"hahaha","ts":2022-05-12 18:58:26}
+
+其中时间戳为动态数据。
+
+在代码中，解密好的请求数据在：
+"这里":https://github.com/nbltrust/hashkey-custody-sdk-go/blob/11ba08a85ac923ea7bf7d2e22d79612f622de4d6/cmd/business/main.go#L245
+
+在代码中，加密前的返回数据在：
+"这里":https://github.com/nbltrust/hashkey-custody-sdk-go/blob/11ba08a85ac923ea7bf7d2e22d79612f622de4d6/cmd/business/main.go#L254
