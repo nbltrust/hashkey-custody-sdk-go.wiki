@@ -26,7 +26,7 @@ curl -X POST https://develop-saas.nbltrust.com/hashkey-hub/pong \
 -d '{"email": "test.007", "password": "Test1234"}'
 
 预期的返回：
-{"kkk":"hahaha","ts":2022-05-12 18:58:26}
+{"kkk":"hahaha","ts ":2022-05-12 18:58:26}
 
 其中时间戳为动态数据。
 
