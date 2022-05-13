@@ -23,12 +23,15 @@ base64 pub_gateway.pem
 
 curl -X POST https://develop-saas.nbltrust.com/hashkey-hub/pong \
 -H 'Content-Type: application/json' \
--d '{"email": "test.007", "password": "Test1234"}'
+-H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySUQiOjQ4NywiVFRMIjo0MzIwLCJUeXBlIjoiQVVUSF9DT0RFX1ZFUklGSUVEIiwiQ2xpZW50VHlwZSI6Ik1PQklMRSIsImV4cCI6MTgxMDEwNjU5MH0.KyF7fKHiMM_Bzclaud-OtseDCR0yifaAc8iuBF2_3bA' \
+-d '{"email": "test@mail.com", "password": "pwd"}'
 
 预期的返回：
 {"kkk":"hahaha","ts ":2022-05-12 18:58:26}
 
 其中时间戳为动态数据。
+
+
 
 在代码中，解密好的请求数据在：
 "这里":https://github.com/nbltrust/hashkey-custody-sdk-go/blob/11ba08a85ac923ea7bf7d2e22d79612f622de4d6/cmd/business/main.go#L245
